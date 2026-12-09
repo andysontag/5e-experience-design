@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Offbeat Fest: 5E Journey Map</title>
+<style>
+:root{
+  color-scheme:light only;
+  --paper:#f6f1e7;
+  --card:#fffdf8;
+  --ink:#1b1a17;
+  --ink-2:#55514a;
+  --ink-3:#8b857a;
+  --rule:#ddd5c5;
+  --accent:#2438c9;
+  --mo:#ffdc4a;
+  --display:"Avenir Next","Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --cols:11; /* number of moments in the row: set this to match the design */
+  --gap:8px;
+  --pad:11px;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.42;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+.page{max-width:1600px;margin:0 auto;padding:44px 32px 30px}
+
+.label{font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.yours{font-size:13px;color:var(--ink-3)}
+
+/* the line */
+header{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-bottom:30px}
+.title{grid-column:1/9}
+.title .label{margin-bottom:14px}
+h1{font-family:var(--display);font-weight:600;font-size:62px;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+/* shared grid */
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap)}
+
+/* Meaningful Outcomes: the compass */
+.mo{background:var(--mo);border-radius:50% 50% 6px 6px / 84px 84px 6px 6px;padding:26px var(--pad) 22px;margin-bottom:14px}
+.mo h2{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.05;letter-spacing:-.015em;text-align:center;margin-bottom:16px}
+.morow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px;margin:0 auto}
+.mo h3{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.1;letter-spacing:-.01em;margin-bottom:6px}
+.mo p{font-size:14px;text-wrap:pretty}
+.mo .out{text-align:center;padding:0 22px;border-left:1px solid rgba(27,26,23,.3)}
+.mo .out:first-child{border-left:0}
+/* the core shift: one line from From to To, sitting directly on the journey */
+.shiftline{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7fr) minmax(0,2fr);align-items:center;margin-bottom:14px}
+.shiftline .slot{border:1px dashed var(--ink-3);border-radius:4px;padding:9px 12px 10px;background:var(--card)}
+.shiftline .slot .label{display:block;color:var(--ink);font-size:15px}
+.shiftline .slot .yours{display:block;color:var(--ink-3)}
+.shiftline .arrow{position:relative;height:2px;background:var(--ink);margin:0 14px 0 0}
+.shiftline .arrow::after{content:"";position:absolute;right:-2px;top:-6px;border-left:12px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.shiftline .arrow span{position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--paper);padding:0 12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+
+/* phases */
+.phase{grid-row:1;height:36px;background:var(--ink);color:#fff;display:flex;align-items:center;padding-left:calc(var(--pad) + 12px);font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.005em;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
+.phase.first{padding-left:var(--pad);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+
+.ifeel{font-family:var(--display);font-weight:500;font-size:17px;line-height:1.2;color:var(--ink-3)}
+.feel.named{border:1.5px solid var(--accent);background:var(--card)}
+
+.feel.named q{text-wrap:balance;display:block;quotes:none;font-family:var(--display);font-weight:500;font-size:16px;line-height:1.25;color:var(--accent)}
+
+/* moments: a feeling joined to what happens */
+.pair{min-width:0;grid-row:2 / span 2;display:grid;grid-template-rows:subgrid;row-gap:0;margin-top:22px}
+.feel{align-self:stretch;padding:8px var(--pad) 9px;border:1px dashed var(--ink-3);border-radius:4px}
+.feel .ifeel{display:block;font-size:15px}
+.what{position:relative;align-self:start;margin-top:12px;background:var(--card);border-radius:4px;padding:12px var(--pad) 14px;box-shadow:0 0 0 1px rgba(27,26,23,.07)}
+.what::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:12px;background:var(--ink-3)}
+.num{display:block;font-size:13px;font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-bottom:3px}
+.what h3{font-family:var(--display);font-weight:600;font-size:clamp(15px,1.0625vw,17.5px);line-height:1.1;letter-spacing:-.012em;margin-bottom:10px}
+.what li{text-wrap:pretty;font-size:13.5px;line-height:1.38;color:var(--ink-2);padding:7px 0 8px;border-top:1px solid var(--rule)}
+.what li:last-child{padding-bottom:0}
+.what li.note{color:var(--ink);font-style:italic}
+.what li.note::before{content:"";display:inline-block;width:7px;height:7px;border:1.5px solid var(--ink);border-radius:50%;margin-right:6px;vertical-align:.5px}
+
+/* tracks */
+.tracks{row-gap:8px;margin-top:32px}
+.tracks .label{grid-column:1/-1;margin-bottom:-4px}
+.track{text-wrap:pretty;background:var(--ink);color:rgba(255,255,255,.78);border-radius:4px;padding:9px var(--pad) 10px;font-size:13.5px;line-height:1.3}
+.track strong{color:#fff;font-weight:700}
+
+/* building blocks for other designs: not all are used in this example */
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:-4px 0 10px}
+.chip{font-size:12px;line-height:1;padding:4px 8px;border:1px solid var(--ink-3);border-radius:999px;color:var(--ink-2);white-space:nowrap}
+.mo .out.empty h3{color:rgba(27,26,23,.5)}
+.mo .out.empty p{display:inline-block;border:1px dashed rgba(27,26,23,.55);border-radius:4px;padding:5px 12px;color:rgba(27,26,23,.62);font-size:13px}
+.what.accent{box-shadow:0 0 0 2px var(--accent)}
+.what.accent h3,.what.accent .num{color:var(--accent)}
+.what.accent .chip:first-child{background:var(--accent);border-color:var(--accent);color:#fff}
+.what.empty{background:transparent;box-shadow:none;border:1px dashed var(--ink-3)}
+.what.empty h3{color:var(--ink-3)}
+.track.recurs{border-radius:999px;text-align:center}
+.track.optional{background:transparent;color:var(--ink-2);border:1.5px dashed var(--ink)}
+.track.optional strong{color:var(--ink)}
+.track.empty{background:transparent;color:var(--ink-3);border:1px dashed var(--ink-3)}
+.what li b{display:block;color:var(--ink);font-weight:700}
+.daylabel{grid-column:1/-1;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:28px}
+.row2{margin-top:40px}
+
+/* legend and footer */
+.bottom{display:flex;justify-content:space-between;align-items:baseline;gap:32px;flex-wrap:wrap;margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.k{display:inline-block;flex:none}
+.k.acc{width:22px;height:13px;border:1.5px solid var(--accent);border-radius:3px;background:var(--card)}
+.k.emp{width:22px;height:13px;border:1px dashed var(--ink-3);border-radius:3px}
+.k.thr{width:22px;height:11px;border-radius:2px;background:var(--ink)}
+.k.chg{width:8px;height:8px;border:1.5px solid var(--ink);border-radius:50%}
+.foot{margin-top:12px;font-size:13px;color:var(--ink-3)}
+.foot a{color:inherit;text-underline-offset:2px}
+
+/* between 700px and 1360px the map keeps its shape and scrolls sideways */
+@media (min-width:701px){.page{min-width:1360px}}
+
+/* stacked, below 700px */
+@media (max-width:700px){
+  .page{padding:24px 16px 22px}
+  header,.grid{display:block}
+  h1{font-size:38px}
+  header{margin-bottom:22px}
+  .mo{padding:18px 4px 6px}
+  .mo > div{margin-bottom:16px}
+  .mo .out{border-left:0;border-top:1px solid rgba(27,26,23,.3);padding-top:12px}
+  .phase{margin-top:26px}
+  .pair{display:block;margin-top:16px}
+  .what h3{font-size:18px}
+  .tracks .label{margin-bottom:12px}
+  .track{margin-bottom:16px}
+  .bottom{display:block}
+  .legend{margin-bottom:12px}
+}
+
+@page{size:A3 landscape;margin:9mm}
+@media print{
+  html,body{background:var(--paper);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{max-width:none;padding:0;zoom:.8}
+  .pair,.what,.pfeel,.mo{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="title">
+      <p class="label">5E Journey Map · Offbeat Fest, first edition</p>
+      <h1>Offbeat Fest should feel like a breath of fresh air.</h1>
+    </div>
+  </header>
+
+  <section class="mo" aria-label="Meaningful Outcomes">
+    <h2>Meaningful Outcomes</h2>
+    <div class="morow">
+      <div class="out">
+        <h3>Connection</h3>
+        <p>People should feel they were not alone in their L&amp;D journeys.</p>
+      </div>
+      <div class="out">
+        <h3>Inspiration</h3>
+        <p>“Not the Pinterest kind.”</p>
+      </div>
+      <div class="out">
+        <h3>Feeling good</h3>
+        <p>“Not just professionally, but as a human.”</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shiftline" aria-label="The core shift, from and to">
+    <div class="slot"><span class="label">From</span><span class="yours">Where people start. Yours to write</span></div>
+    <div class="arrow"><span>The core shift</span></div>
+    <div class="slot"><span class="label">To</span><span class="yours">Where they end up. Yours to write</span></div>
+  </section>
+
+  <section class="grid" aria-label="The journey, left to right in time">
+
+    <!-- Excitement -->
+    <div class="phase first" style="grid-column:1/2">Excitement</div>
+    <div class="pair" style="grid-column:1">
+      <div class="feel named"><q>“Will I belong? Will I be awkward? Will it feel worth it?”</q></div>
+      <div class="what"><span class="num">01</span><h3>Before anyone arrived</h3><ul>
+        <li>A pre-event space that read as a welcome rather than an information dump</li>
+        <li>Informal conversation running</li>
+        <li>An optional call for anyone nervous about walking in alone</li>
+        <li>Publishing who else would be in the room, with faces and links</li>
+      </ul></div>
+    </div>
+
+    <!-- Entry -->
+    <div class="phase" style="grid-column:2/4">Entry</div>
+    <div class="pair" style="grid-column:2">
+      <div class="feel named"><q>“Warm, human, and just a little bit unexpected, the kind of welcome that says, ‘You’re in the right place.’”</q></div>
+      <div class="what"><span class="num">02</span><h3>Arrival</h3><ul>
+        <li>The screens ran lines like “You belong here. Even if you’re not sure why yet” and “No one here has all the answers. That’s why we’re here.”</li>
+        <li>Volunteers briefed to greet rather than process</li>
+        <li>Speakers introduced with a reason for being in the room rather than a set of credentials</li>
+      </ul></div>
+    </div>
+    <div class="pair" style="grid-column:3">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">03</span><h3>The opening</h3><ul>
+        <li>Handed to a facilitator, Rubens, three days before the event</li>
+        <li>Her own opening speech, written and rehearsed a dozen times, dropped</li>
+        <li>She came on stage only afterwards, for the practical details</li>
+      </ul></div>
+    </div>
+
+    <!-- Engagement -->
+    <div class="phase" style="grid-column:4/8">Engagement</div>
+    <div class="pair" style="grid-column:4">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">04</span><h3>Speakers</h3><ul>
+        <li>Told the full story of a project, including what did not work</li>
+      </ul></div>
+    </div>
+    <div class="pair" style="grid-column:5">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">05</span><h3>Roundtables</h3><ul>
+        <li>Ran four times across the two days</li>
+        <li>Topics drawn from a pre-event survey</li>
+        <li>Each participant’s four conversations curated by hand</li>
+      </ul></div>
+    </div>
+    <div class="pair" style="grid-column:6">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">06</span><h3>Check-ins</h3><ul>
+        <li>Short and physical, at the point where the day turns from conversation to presentation</li>
+        <li>Deliberately not icebreakers</li>
+        <li>“Small moments to help people reconnect with themselves and with the room before transitioning to a different mode.”</li>
+      </ul></div>
+    </div>
+    <div class="pair" style="grid-column:7">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">07</span><h3>Time Capsule</h3><ul>
+        <li>At the end of Day 1, a letter under their chairs from their future self</li>
+        <li>Reflected in groups on what mattered and what was still unclear</li>
+        <li>“A layered reflection, one where ideas could grow across people and time.”</li>
+      </ul></div>
+    </div>
+
+    <!-- Exit -->
+    <div class="phase" style="grid-column:8/10">Exit</div>
+    <div class="pair" style="grid-column:8">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">08</span><h3>Second Time Capsule</h3><ul>
+        <li>On Day 2, rotate to another table</li>
+        <li>Read what a different group had written, and build on it</li>
+        <li class="note">Dropped</li>
+      </ul></div>
+    </div>
+    <div class="pair" style="grid-column:9">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">09</span><h3>The ending</h3><ul>
+        <li>A few reflections shared aloud</li>
+        <li>A table of instant photos for people to take home</li>
+        <li class="note">Improvised: everyone named a wish for the future of L&amp;D and a word for their mood, and the room screamed the words together</li>
+      </ul></div>
+    </div>
+
+    <!-- Extension -->
+    <div class="phase" style="grid-column:10/12">Extension</div>
+    <div class="pair" style="grid-column:10">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">10</span><h3>After the event</h3><ul>
+        <li>Photos, presentations and quotes captured on the day</li>
+        <li>An invitation into their ongoing membership, so the three outcomes carried on past the event</li>
+        <li class="note">The quote capture was forgotten in the busyness</li>
+      </ul></div>
+    </div>
+    <div class="pair" style="grid-column:11">
+      <div class="feel"><span class="ifeel">I feel…</span><span class="yours">Yours to write</span></div>
+      <div class="what"><span class="num">11</span><h3>The handbook</h3><ul>
+        <li>Published so “others peek behind the scenes. Because if Offbeat Fest was about honest conversations, we wanted our wrap-up to reflect that too.”</li>
+        <li class="note">Unplanned</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="grid tracks" aria-label="Tracks">
+    <p class="label">Tracks</p>
+    <div class="track" style="grid-column:1/6"><strong>Pre-event survey</strong>, where the roundtable topics were drawn from</div>
+    <div class="track" style="grid-column:4/8"><strong>Speakers stayed as participants</strong> rather than leaving after their slot</div>
+    <div class="track" style="grid-column:2/10"><strong>Instant photos</strong> taken across the two days</div>
+  </section>
+
+  <div class="bottom">
+    <div class="legend">
+      <span><i class="k acc"></i>A feeling the designer named, in her own words</span>
+      <span><i class="k emp"></i>Empty on purpose: yours to write</span>
+      <span><i class="k thr"></i>A track, under the moments it spans</span>
+      <span><i class="k chg"></i>What changed from the plan</span>
+    </div>
+    <p>Which phase each moment sits in is a first pass and can be moved.</p>
+  </div>
+  <p class="foot">Designed with the 5E Experience Design Model, created by Andy Sontag · <a href="https://andysontag.com/5e-model">andysontag.com/5e-model</a> · skill v5.6</p>
+</div>
+</body>
+</html>
