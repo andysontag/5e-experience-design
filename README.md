@@ -40,7 +40,7 @@ Then just describe what you are planning:
 
 > I'm running a two-day leadership offsite for twelve senior managers who don't really want to be there
 
-Or hand it something you have already written and ask for the map.
+Or hand it something you have already written (a run of show, a session plan, a programme outline) and ask for the map. That is the quickest way in: you get the map straight away, with the feelings and Meaningful Outcomes left visibly empty for you to write, and one question to start from.
 
 ## How it works
 
@@ -66,7 +66,9 @@ Nine **Gathering Design Strategies** are available as lenses, each with the trap
 
 ## What you get
 
-An interactive **5E Experience Design Journey Map**, from the first message. The Meaningful Outcomes arch over the five phases, the emotional journey drawn inside it, and an overview of what is there, thin or empty. A guide works through Meaningful Outcomes, Emotions and What Happens one question at a time, with a coach inside the map, and you can add touchpoints to any phase when you want more detail.
+A **5E Experience Design Journey Map**, from the first message, read left to right in time: the Meaningful Outcomes arched across the top, the core shift as one line from From to To, the five phases, and beneath them every moment as an "I feel…" card joined to what happens. Whatever runs through the whole programme, such as a peer group or a personal project, is drawn as a track underneath. Gaps are left visibly open rather than invented.
+
+**Best with Miro.** The map is a page you can share, and you change it by telling Claude what to change. If you connect Miro to Claude and ask to move things yourself, the skill offers to build the same map on a board, where every card can be dragged and rewritten by you and your colleagues.
 
 The Meaningful Outcomes come from Nathan Shedroff's work on core meanings, in *Making Meaning* (Diller, Shedroff & Rhea); the 5E model builds on them.
 

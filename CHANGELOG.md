@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.6.0
+- **Two ways in.** Paste an existing programme and get its 5E Journey Map straight away, or be coached through the design step by step. The skill file is a third of its old length; mapping, coaching and the map each have their own reference.
+- **One map, linear.** The Journey Map is now a left-to-right journey, moment by moment: Meaningful Outcomes arched across the top, the core shift as one line from From to To, the five phases, and under them each moment as an "I feel…" card joined to what happens. The arch map and the coach inside the map are gone; coaching happens in the chat.
+- **Tracks.** Whatever runs through the programme (a peer group, a personal project, a recurring ritual) is drawn as a track beneath the moments. The skill asks which you have and uses your name for them.
+- **Big programmes stay readable.** A long, detailed run of show is read in stretches between your own breaks, with each block named inside.
+- **Your words, exactly.** Names, lines and emoji are copied as written. Feelings and outcomes are lifted from a document only when it states them plainly.
+- **Miro.** Ask to move things yourself and, if Miro is connected, the skill offers to build the map on a board as separate, draggable cards.
+- **Participant check.** For any moment where people act on their own, the skill asks whether they know what to do, know it worked, and can recover.
+
+- Replaces `assets/journey-map.html` and `references/journey-map.md` with `assets/journey-map-example.html` and `references/map.md`; adds `references/mapping.md`, `references/coaching.md` and `references/miro.md`. Removes the leftover `assets/map-template.html` and `references/output-format.md`.
+
 ## 5.0.0-draft
 - **Visual first.** The skill opens with an interactive 5E Journey Map instead of ending with a static one.
 - **Coach inside the map.** A guide works through Meaningful Outcomes, Emotions and What Happens one step at a time, and pushes once when an answer is thin.
