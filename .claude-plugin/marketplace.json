@@ -6,21 +6,31 @@
   },
   "metadata": {
     "description": "Experience design and learning transfer skills from Andy Sontag, creator of the 5E Experience Design model.",
-    "version": "5.0.0-draft"
+    "version": "5.6.0"
   },
   "plugins": [
     {
       "name": "5e-experience-design",
       "source": "./",
-      "description": "Design and pressure-test the emotional arc of a workshop, programme, event or onboarding using the 5E Experience Design model. Works from ambition down to moves, designs the feelings before the activities, and always ends in a 5E Experience Design Journey Map.",
-      "version": "5.0.0-draft",
+      "description": "Map and pressure-test the emotional arc of a workshop, programme, event or onboarding using the 5E Experience Design model. Paste an existing programme to see it as a 5E Journey Map, or be coached through the design from Meaningful Outcomes to what happens. The design stays yours.",
+      "version": "5.6.0",
       "author": {
         "name": "Andy Sontag",
         "url": "https://andysontag.com/5e-model"
       },
       "homepage": "https://andysontag.com/5e-model",
       "license": "MIT-with-attribution",
-      "keywords": ["experience-design","facilitation","workshop-design","learning-design","5e","kaospilot","onboarding","event-design","emotional-journey"]
+      "keywords": [
+        "experience-design",
+        "facilitation",
+        "workshop-design",
+        "learning-design",
+        "5e",
+        "kaospilot",
+        "onboarding",
+        "event-design",
+        "emotional-journey"
+      ]
     }
   ]
 }
